@@ -1,0 +1,89 @@
+yaml
+openapi: 3.0.0
+info:
+  title: Kimi AI深度分析接口
+  description: 调用 Moonshot AI 的 Kimi 大模型进行深度对话与行业分析。
+  version: 1.0.0
+servers:
+  - url: https://api.moonshot.cn/
+paths:
+  /chat/completions:
+    post:
+      operationId: callKimi
+      summary: 向Kimi提问
+      description: 发送一个问题给Kimi大模型并获取回复。
+      x-dingtalk-title: Kimi深度分析
+      x-dingtalk-desc: 调用Kimi AI对问题进行深度分析和解答。
+      x-dingtalk-keywords: 
+        - 深度分析
+        - 问问Kimi
+        - 宏观分析
+        - 详细解读
+        - 行业分析
+        - 行业相关
+         - 研究一下
+         - 宏观趋势
+         - 技术路径
+         - 市场格局
+         - 竞争分析
+         - 成本效益
+         - 工艺优化
+         - 故障诊断
+         - 选型建议
+         - 怎么看
+         - 为什么
+         - 有何影响
+         - 前景如何
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - model
+                - messages
+              properties:
+                model:
+                  type: string
+                  example: moonshot-v1-8k
+                  description: 模型名称
+                messages:
+                  type: array
+                  description: 对话消息列表
+                  items:
+                    type: object
+                    required:
+                      - role
+                      - content
+                    properties:
+                      role:
+                        type: string
+                        example: user
+                        description: 角色，如 user 或 assistant
+                      content:
+                        type: string
+                        description: 消息内容，这里将自动替换为用户的实际问题
+                temperature:
+                  type: number
+                  description: 创造性，0-1，越低越稳定
+                  example: 0.3
+      responses:
+        '200':
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  choices:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        message:
+                          type: object
+                          properties:
+                            content:
+                              type: string
+                              description: AI返回的回复正文
